@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# API routes
+RewriteRule ^api/admin/stats$ api/admin/stats.php [L]
+RewriteRule ^api/admin/orders/recent$ api/admin/recent_orders.php [L]
+RewriteRule ^api/admin/menu-items$ api/admin/menu-items.php [L]
+RewriteRule ^api/admin/menu-items/create$ api/admin/create_menu_item.php [L]
+
+# Handle PUT and DELETE for menu items
+RewriteRule ^api/admin/menu-items/([0-9]+)$ api/admin/menu-item-handler.php?id=$1 [L,QSA]
